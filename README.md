@@ -1,0 +1,141 @@
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Lírio do Amor 🌸</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to top, #fff0f5, #ffe4e1);
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 500px;
+      height: 500px;
+      cursor: pointer;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .petal {
+      cursor: pointer;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .petal:hover {
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+
+    .petal.clicked {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .label {
+      font-size: 14px;
+      font-weight: bold;
+      fill: #5a2d2d;
+      pointer-events: none;
+    }
+
+    .message, .petal-message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: 2em;
+      text-align: center;
+      color: #d6336c;
+      font-weight: bold;
+      opacity: 0;
+      transition: all 0.8s ease-in-out;
+      max-width: 80%;
+    }
+
+    .show {
+      opacity: 1 !important;
+      transform: translate(-50%, -50%) scale(1) !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Flor SVG -->
+  <svg id="flower" viewBox="0 0 500 500">
+    <defs>
+      <radialGradient id="petalGradient" cx="50%" cy="50%" r="70%">
+        <stop offset="0%" stop-color="#fff" />
+        <stop offset="70%" stop-color="#ff69b4" />
+        <stop offset="100%" stop-color="#d6336c" />
+      </radialGradient>
+      <radialGradient id="centerGradient" cx="50%" cy="50%" r="70%">
+        <stop offset="0%" stop-color="#fffacd" />
+        <stop offset="100%" stop-color="#ffd700" />
+      </radialGradient>
+    </defs>
+
+    <!-- pétalas -->
+    <ellipse class="petal" data-msg="🌼 Você é a luz do meu dia." cx="250" cy="120" rx="60" ry="140" fill="url(#petalGradient)" />
+    <text x="250" y="60" text-anchor="middle" class="label">Clique aqui</text>
+
+    <ellipse class="petal" data-msg="💕 Seu sorriso é meu lugar favorito." cx="380" cy="180" rx="60" ry="140" transform="rotate(60 380 180)" fill="url(#petalGradient)" />
+    <text x="420" y="120" text-anchor="middle" class="label">Clique aqui</text>
+
+    <ellipse class="petal" data-msg="🌸 Acordar e pensar em você já me deixa feliz." cx="370" cy="320" rx="60" ry="140" transform="rotate(120 370 320)" fill="url(#petalGradient)" />
+    <text x="420" y="360" text-anchor="middle" class="label">Clique aqui</text>
+
+    <ellipse class="petal" data-msg="🌹 Você deixa tudo mais bonito." cx="250" cy="380" rx="60" ry="140" fill="url(#petalGradient)" />
+    <text x="250" y="470" text-anchor="middle" class="label">Clique aqui</text>
+
+    <ellipse class="petal" data-msg="✨ Minha sorte grande foi te encontrar." cx="130" cy="320" rx="60" ry="140" transform="rotate(240 130 320)" fill="url(#petalGradient)" />
+    <text x="80" y="360" text-anchor="middle" class="label">Clique aqui</text>
+
+    <ellipse class="petal" data-msg="💖 Você é meu melhor presente." cx="120" cy="180" rx="60" ry="140" transform="rotate(300 120 180)" fill="url(#petalGradient)" />
+    <text x="80" y="120" text-anchor="middle" class="label">Clique aqui</text>
+
+    <!-- centro da flor -->
+    <circle cx="250" cy="250" r="50" fill="url(#centerGradient)" />
+  </svg>
+
+  <!-- Mensagem intermediária -->
+  <div class="petal-message" id="petalMessage"></div>
+
+  <!-- Mensagem final -->
+  <div class="message" id="message">❤️ Bom dia amor! Eu te amo ❤️</div>
+
+  <script>
+    const petals = document.querySelectorAll('.petal');
+    const flower = document.getElementById('flower');
+    const message = document.getElementById('message');
+    const petalMessage = document.getElementById('petalMessage');
+    let clickedCount = 0;
+
+    petals.forEach(petal => {
+      petal.addEventListener('click', () => {
+        petal.classList.add('clicked');
+        clickedCount++;
+
+        // Mostrar mensagem fofa da pétala
+        petalMessage.textContent = petal.getAttribute("data-msg");
+        petalMessage.classList.add("show");
+
+        setTimeout(() => {
+          petalMessage.classList.remove("show");
+        }, 2000);
+
+        if (clickedCount === petals.length) {
+          flower.style.opacity = 0;
+          setTimeout(() => {
+            flower.style.display = "none";
+            message.classList.add("show");
+          }, 1000);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
